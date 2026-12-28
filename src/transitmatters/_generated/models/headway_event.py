@@ -27,6 +27,12 @@ class HeadwayEvent:
         headway_time_sec: Seconds since the previous departure.
         benchmark_headway_time_sec: Scheduled headway in seconds, or `null` when unavailable.
         vehicle_consist: Car numbers separated by `|` (e.g. `1850|1851`), or `null` when unavailable.
+        occupancy_status: GTFS-RT occupancy status of each car, separated by `|` in `vehicle_consist` order
+            (e.g. `MANY_SEATS_AVAILABLE|STANDING_ROOM_ONLY`). A car without a reading is `NO_DATA_AVAILABLE`.
+            `null` when no car reported, which covers everything but Red and Orange Line cars with sensors and
+            any day before 2026-10-22. Read on arrival at the next stop, so it shows how full the train left this one.
+        occupancy_percentage: Occupancy percentage of each car, separated by `|` in the same order, with an
+            empty slot for a car without a reading (e.g. `6.0||4.0`), or `null` when no car reported.
         vehicle_label: Vehicle label; may be empty.
 
     """
@@ -38,6 +44,8 @@ class HeadwayEvent:
     vehicle_label: str
     benchmark_headway_time_sec: float | None | Unset = UNSET
     vehicle_consist: None | str | Unset = UNSET
+    occupancy_status: None | str | Unset = UNSET
+    occupancy_percentage: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -63,6 +71,18 @@ class HeadwayEvent:
         else:
             vehicle_consist = self.vehicle_consist
 
+        occupancy_status: None | str | Unset
+        if isinstance(self.occupancy_status, Unset):
+            occupancy_status = UNSET
+        else:
+            occupancy_status = self.occupancy_status
+
+        occupancy_percentage: None | str | Unset
+        if isinstance(self.occupancy_percentage, Unset):
+            occupancy_percentage = UNSET
+        else:
+            occupancy_percentage = self.occupancy_percentage
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -78,6 +98,10 @@ class HeadwayEvent:
             field_dict["benchmark_headway_time_sec"] = benchmark_headway_time_sec
         if vehicle_consist is not UNSET:
             field_dict["vehicle_consist"] = vehicle_consist
+        if occupancy_status is not UNSET:
+            field_dict["occupancy_status"] = occupancy_status
+        if occupancy_percentage is not UNSET:
+            field_dict["occupancy_percentage"] = occupancy_percentage
 
         return field_dict
 
@@ -114,6 +138,26 @@ class HeadwayEvent:
 
         vehicle_consist = _parse_vehicle_consist(d.pop("vehicle_consist", UNSET))
 
+        def _parse_occupancy_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        occupancy_status = _parse_occupancy_status(d.pop("occupancy_status", UNSET))
+
+        def _parse_occupancy_percentage(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        occupancy_percentage = _parse_occupancy_percentage(
+            d.pop("occupancy_percentage", UNSET)
+        )
+
         headway_event = cls(
             route_id=route_id,
             direction=direction,
@@ -122,6 +166,8 @@ class HeadwayEvent:
             vehicle_label=vehicle_label,
             benchmark_headway_time_sec=benchmark_headway_time_sec,
             vehicle_consist=vehicle_consist,
+            occupancy_status=occupancy_status,
+            occupancy_percentage=occupancy_percentage,
         )
 
         headway_event.additional_properties = d

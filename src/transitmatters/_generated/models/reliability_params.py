@@ -19,7 +19,8 @@ class ReliabilityParams:
     """Parameters for the `/api/reliability` endpoint.
 
     Attributes:
-        route_id: `RIDE`, a commuter rail route, or `commuter-rail` for all of commuter rail.
+        route_id: `RIDE`, a commuter rail route, `commuter-rail` for all of commuter rail, a subway line, or
+            comma-separated bus route IDs.
         start_date: Start of date range.
         end_date: End of date range.
         agg: Aggregation level — `daily`, `weekly`, or `monthly`.
@@ -27,8 +28,9 @@ class ReliabilityParams:
     """
 
     route_id: str
-    """ `RIDE` for The RIDE, a commuter rail route ID (e.g. `CR-Worcester`), or `commuter-rail` for every commuter
-    rail route combined. """
+    """ `RIDE` for The RIDE, a commuter rail route ID (e.g. `CR-Worcester`), `commuter-rail` for every commuter rail
+    route combined, a subway line (`line-red`, `line-orange`, `line-blue`, `line-green`, `line-mattapan`), or raw
+    GTFS bus route IDs (e.g. `28`, or `741` for SL1), comma-separated to combine them (e.g. `114,116,117`). """
     start_date: datetime.date
     """ Start of the date range, inclusive (YYYY-MM-DD). """
     end_date: datetime.date

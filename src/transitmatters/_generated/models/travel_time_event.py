@@ -30,6 +30,12 @@ class TravelTimeEvent:
         tm_benchmark_travel_time_sec: TransitMatters benchmark travel time in seconds for the stop pair
             (the same on every event), or `null` when there is none (bus, commuter rail, ferry).
         vehicle_consist: Car numbers separated by `|`, or `null` when unavailable.
+        occupancy_status: GTFS-RT occupancy status of each car, separated by `|` in `vehicle_consist` order
+            (e.g. `MANY_SEATS_AVAILABLE|STANDING_ROOM_ONLY`). A car without a reading is `NO_DATA_AVAILABLE`.
+            `null` when no car reported, which covers everything but Red and Orange Line cars with sensors and
+            any day before 2026-10-22. Read on arrival at the next stop, so it shows how full the train left this one.
+        occupancy_percentage: Occupancy percentage of each car, separated by `|` in the same order, with an
+            empty slot for a car without a reading (e.g. `6.0||4.0`), or `null` when no car reported.
         vehicle_label: Vehicle label; may be empty.
 
     """
@@ -43,6 +49,8 @@ class TravelTimeEvent:
     benchmark_travel_time_sec: float | None | Unset = UNSET
     tm_benchmark_travel_time_sec: float | None | Unset = UNSET
     vehicle_consist: None | str | Unset = UNSET
+    occupancy_status: None | str | Unset = UNSET
+    occupancy_percentage: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -76,6 +84,18 @@ class TravelTimeEvent:
         else:
             vehicle_consist = self.vehicle_consist
 
+        occupancy_status: None | str | Unset
+        if isinstance(self.occupancy_status, Unset):
+            occupancy_status = UNSET
+        else:
+            occupancy_status = self.occupancy_status
+
+        occupancy_percentage: None | str | Unset
+        if isinstance(self.occupancy_percentage, Unset):
+            occupancy_percentage = UNSET
+        else:
+            occupancy_percentage = self.occupancy_percentage
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -94,6 +114,10 @@ class TravelTimeEvent:
             field_dict["tm_benchmark_travel_time_sec"] = tm_benchmark_travel_time_sec
         if vehicle_consist is not UNSET:
             field_dict["vehicle_consist"] = vehicle_consist
+        if occupancy_status is not UNSET:
+            field_dict["occupancy_status"] = occupancy_status
+        if occupancy_percentage is not UNSET:
+            field_dict["occupancy_percentage"] = occupancy_percentage
 
         return field_dict
 
@@ -143,6 +167,26 @@ class TravelTimeEvent:
 
         vehicle_consist = _parse_vehicle_consist(d.pop("vehicle_consist", UNSET))
 
+        def _parse_occupancy_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        occupancy_status = _parse_occupancy_status(d.pop("occupancy_status", UNSET))
+
+        def _parse_occupancy_percentage(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        occupancy_percentage = _parse_occupancy_percentage(
+            d.pop("occupancy_percentage", UNSET)
+        )
+
         travel_time_event = cls(
             route_id=route_id,
             direction=direction,
@@ -153,6 +197,8 @@ class TravelTimeEvent:
             benchmark_travel_time_sec=benchmark_travel_time_sec,
             tm_benchmark_travel_time_sec=tm_benchmark_travel_time_sec,
             vehicle_consist=vehicle_consist,
+            occupancy_status=occupancy_status,
+            occupancy_percentage=occupancy_percentage,
         )
 
         travel_time_event.additional_properties = d

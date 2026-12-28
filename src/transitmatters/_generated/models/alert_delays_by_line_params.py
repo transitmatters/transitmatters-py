@@ -22,7 +22,7 @@ class AlertDelaysByLineParams:
     Attributes:
         start_date: Start of date range (YYYY-MM-DD).
         end_date: End of date range (YYYY-MM-DD).
-        line: Line identifier (e.g., `Red`, `Orange`, `Green-B`).
+        line: Line identifier (e.g., `Red`, `Orange`, `Green-B`), or comma-separated bus route ids.
         agg: Aggregation level — `daily` or `weekly`. Defaults to `weekly`.
 
     """
@@ -33,7 +33,8 @@ class AlertDelaysByLineParams:
     """ End of the date range, inclusive (YYYY-MM-DD). """
     line: str
     """ MBTA line identifier. Rapid transit: `Red`, `Orange`, `Blue`, `Green-B`-`Green-E`, `Mattapan`. Commuter
-    rail: `CR-Fairmount`, `CR-Lowell`, etc. """
+    rail: `CR-Fairmount`, `CR-Lowell`, etc. Bus: comma-separated GTFS route ids, summed (e.g. `1` or `114,116,117`;
+    SL1 is `741`), or `Bus` for all bus routes. """
     agg: AlertDelaysByLineParamsAgg | Unset = AlertDelaysByLineParamsAgg.WEEKLY
     """ Aggregation period: `daily` or `weekly`. """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
