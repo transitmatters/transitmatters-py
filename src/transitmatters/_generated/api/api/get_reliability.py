@@ -90,7 +90,8 @@ def sync_detailed(
     end_date: datetime.date,
     agg: GetReliabilityAgg,
 ) -> Response[ErrorResponse | list[ReliabilityEntry]]:
-    """Retrieve on-time performance counts for The RIDE or commuter rail over a date range.
+    """Retrieve on-time counts for The RIDE or commuter rail, or headway counts for a subway line or bus
+    route.
 
     Args:
         route_id (str):
@@ -128,7 +129,8 @@ def sync(
     end_date: datetime.date,
     agg: GetReliabilityAgg,
 ) -> ErrorResponse | list[ReliabilityEntry] | None:
-    """Retrieve on-time performance counts for The RIDE or commuter rail over a date range.
+    """Retrieve on-time counts for The RIDE or commuter rail, or headway counts for a subway line or bus
+    route.
 
     Args:
         route_id (str):
@@ -161,7 +163,8 @@ async def asyncio_detailed(
     end_date: datetime.date,
     agg: GetReliabilityAgg,
 ) -> Response[ErrorResponse | list[ReliabilityEntry]]:
-    """Retrieve on-time performance counts for The RIDE or commuter rail over a date range.
+    """Retrieve on-time counts for The RIDE or commuter rail, or headway counts for a subway line or bus
+    route.
 
     Args:
         route_id (str):
@@ -197,7 +200,8 @@ async def asyncio(
     end_date: datetime.date,
     agg: GetReliabilityAgg,
 ) -> ErrorResponse | list[ReliabilityEntry] | None:
-    """Retrieve on-time performance counts for The RIDE or commuter rail over a date range.
+    """Retrieve on-time counts for The RIDE or commuter rail, or headway counts for a subway line or bus
+    route.
 
     Args:
         route_id (str):

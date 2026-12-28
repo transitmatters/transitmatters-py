@@ -21,7 +21,8 @@ class ScheduledServiceParams:
     Attributes:
         start_date: Start of date range.
         end_date: End of date range.
-        route_id: Route identifier (e.g., `Red`, `1`, `CR-Fairmount`).
+        route_id: Route identifier (e.g., `Red`, `1`, `CR-Fairmount`), or several comma-separated
+            route identifiers (e.g., `17,19`) to sum their service together.
         agg: Aggregation level — `daily`, `weekly`, or `monthly`.
 
     """
@@ -33,7 +34,8 @@ class ScheduledServiceParams:
     route_id: str
     """ MBTA route ID. Rapid transit: `Red`, `Orange`, `Blue`, `Green-B`-`Green-E`, `Mattapan`. Bus: numeric string
     (e.g. `1`, `66`). Commuter rail: `CR-{line}` (e.g. `CR-Fairmount`). Ferry: `Boat-F1`, `Boat-F4`, etc. Use
-    `/api/routes` to list all valid route IDs. """
+    `/api/routes` to list all valid route IDs. Pass several comma-separated route IDs (e.g. `17,19`) to get their
+    service summed together. """
     agg: ScheduledServiceParamsAgg
     """ Aggregation period: `daily`, `weekly`, or `monthly`. """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

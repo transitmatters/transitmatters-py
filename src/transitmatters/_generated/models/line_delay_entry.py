@@ -6,6 +6,10 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
+from typing import cast
+
 
 T = TypeVar("T", bound="LineDelayEntry")
 
@@ -14,10 +18,18 @@ T = TypeVar("T", bound="LineDelayEntry")
 class LineDelayEntry:
     """Alert-reported delay on a line for one day or week, in minutes, by cause.
 
+    The per-cause fields add up the delay each alert *stated* ("delays of about 15
+    minutes"). For subway lines and bus routes, `delay_alert_minutes` is how long those
+    same alerts were actually up; per-cause versions are returned as
+    `delay_alert_minutes_<cause>` (e.g. `delay_alert_minutes_signal_problem`). Commuter
+    Rail has stated delay only.
+
     Attributes:
         date: Day, or the Monday starting the week (`YYYY-MM-DD`).
         line: Line as requested (e.g. `Red`, `Green-B`, `CR-Fairmount`).
-        total_delay_time: Total delay.
+        total_delay_time: Total stated delay.
+        delay_alert_minutes: Minutes at least one delay alert was up (subway and bus only;
+            absent for days without alert history).
         brake_problem: Delay attributed to brake problems.
         car_traffic: Delay attributed to car traffic.
         disabled_vehicle: Delay attributed to disabled vehicles.
@@ -54,6 +66,7 @@ class LineDelayEntry:
     switch_problem: int
     track_issue: int
     track_work: int
+    delay_alert_minutes: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -93,6 +106,12 @@ class LineDelayEntry:
 
         track_work = self.track_work
 
+        delay_alert_minutes: int | None | Unset
+        if isinstance(self.delay_alert_minutes, Unset):
+            delay_alert_minutes = UNSET
+        else:
+            delay_alert_minutes = self.delay_alert_minutes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -117,6 +136,8 @@ class LineDelayEntry:
                 "track_work": track_work,
             }
         )
+        if delay_alert_minutes is not UNSET:
+            field_dict["delay_alert_minutes"] = delay_alert_minutes
 
         return field_dict
 
@@ -159,6 +180,17 @@ class LineDelayEntry:
 
         track_work = d.pop("track_work")
 
+        def _parse_delay_alert_minutes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        delay_alert_minutes = _parse_delay_alert_minutes(
+            d.pop("delay_alert_minutes", UNSET)
+        )
+
         line_delay_entry = cls(
             date=date,
             line=line,
@@ -178,6 +210,7 @@ class LineDelayEntry:
             switch_problem=switch_problem,
             track_issue=track_issue,
             track_work=track_work,
+            delay_alert_minutes=delay_alert_minutes,
         )
 
         line_delay_entry.additional_properties = d

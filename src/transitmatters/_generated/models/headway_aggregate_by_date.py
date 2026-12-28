@@ -6,6 +6,10 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
+from typing import cast
+
 
 T = TypeVar("T", bound="HeadwayAggregateByDate")
 
@@ -45,6 +49,10 @@ class HeadwayAggregateByDate:
     """ Number of headways at most half the scheduled headway (0 when there is no schedule). """
     on_time: int
     """ Number of headways within 25% of the scheduled headway (0 when there is no schedule). """
+    scheduled: int | None | Unset = UNSET
+    """ Number of headways with a scheduled headway to compare against. Bunched and on-time shares are out of this
+    rather than `count`; 0 means the day has no schedule (the subway before 2021). Missing from responses served
+    before it was added, so fall back to `count`. """
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -78,6 +86,12 @@ class HeadwayAggregateByDate:
 
         on_time = self.on_time
 
+        scheduled: int | None | Unset
+        if isinstance(self.scheduled, Unset):
+            scheduled = UNSET
+        else:
+            scheduled = self.scheduled
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -99,6 +113,8 @@ class HeadwayAggregateByDate:
                 "on_time": on_time,
             }
         )
+        if scheduled is not UNSET:
+            field_dict["scheduled"] = scheduled
 
         return field_dict
 
@@ -135,6 +151,15 @@ class HeadwayAggregateByDate:
 
         on_time = d.pop("on_time")
 
+        def _parse_scheduled(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        scheduled = _parse_scheduled(d.pop("scheduled", UNSET))
+
         headway_aggregate_by_date = cls(
             count=count,
             mean=mean,
@@ -151,6 +176,7 @@ class HeadwayAggregateByDate:
             weekend=weekend,
             bunched=bunched,
             on_time=on_time,
+            scheduled=scheduled,
         )
 
         headway_aggregate_by_date.additional_properties = d
